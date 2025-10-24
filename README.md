@@ -31,6 +31,19 @@ npm start         # Start the app
 | **`./shell.sh`** | Enter container shell at `/workspace` (as devuser, use `--root` for root access) |
 | **`./claude.sh`** | Enter container and run Claude Code with bypass permissions |
 
+## Application (`src` folder)
+
+A simple Fastify Node.js application that:
+- Returns "Hello World" HTML page on the root endpoint
+- Makes two fetch calls to demonstrate API network access:
+  1. **https://jsonplaceholder.typicode.com/todos/1** - Should succeed (whitelisted)
+  2. **https://api.publicapis.org/entries** - Should fail (blocked by firewall)
+- Displays fetch results in the HTML response
+- Shows two image placeholders to demonstrate static asset loading:
+  1. **https://placehold.co/150** - Should load (whitelisted)
+  2. **https://picsum.photos/150** - Should fail to load (blocked by firewall)
+- Exposes results to show firewall in action for both APIs and static assets
+
 ## Architecture
 
 - **Claude Code runs INSIDE the container** - cannot access host filesystem or run host commands
@@ -40,8 +53,6 @@ npm start         # Start the app
 - **Project-scoped resources** - Container, volumes, and stack use project folder name as prefix (e.g., `ai-coding-agent-devcontainer-sandbox-example-dev-container`)
 
 This means you can have multiple projects with dev containers without conflicts!
-
-## Architecture Diagram
 
 ```
 ┌─────────────────────────────────────┐
