@@ -1,6 +1,6 @@
-# Claude Code Dev Container - Sandbox Example
+# AI Agent Dev Container - Sandbox Example
 
-A secure, isolated development container for running Claude Code with network firewall restrictions.
+A secure, isolated development container for running Claude Code, Codex CLI, Gemini CLI, and other AI agents with network firewall restrictions.
 
 ## Quick Start
 
