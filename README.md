@@ -41,13 +41,40 @@ npm start         # Start the app
 
 This means you can have multiple projects with dev containers without conflicts!
 
-## What's Whitelisted
+## Architecture Diagram
 
-- ✅ **Claude Code domains:** api.anthropic.com, claude.ai, statsig.anthropic.com, sentry.io
-- ✅ **Development:** registry.npmjs.org, github.com
-- ✅ **Demo (should succeed):** jsonplaceholder.typicode.com, placehold.co
-- ❌ **Demo (should fail):** api.publicapis.org, picsum.photos
-- ❌ **Everything else** - blocked by default
+```
+┌─────────────────────────────────────┐
+│   Host Machine                      │
+│                                     │
+│   Runs:                             │
+│   docker-compose up -d              │
+│   docker exec -it dev bash          │
+└─────────────────────────────────────┘
+              │
+              ▼
+┌─────────────────────────────────────┐
+│   Docker Container                  │
+│   ┌───────────────────────────────┐ │
+│   │ Firewall (init-firewall.sh)   │ │
+│   │ ✅ api.anthropic.com           │ │
+│   │ ✅ claude.ai                   │ │
+│   │ ✅ statsig.anthropic.com       │ │
+│   │ ✅ sentry.io                   │ │
+│   │ ✅ registry.npmjs.org          │ │
+│   │ ✅ jsonplaceholder.typicode... │ │
+│   │ ✅ picsum.photos               │ │
+│   │ ❌ placehold.co.               │ │
+│   │ ❌ api.publicapis.org          │ │
+│   │ ❌ Everything else             │ │
+│   └───────────────────────────────┘ │
+│                                     │
+│   Inside container:                 │
+│   - Claude Code runs here           │
+│   - Node.js app runs here           │
+│   - All network requests filtered   │
+└─────────────────────────────────────┘
+```
 
 ## Testing the Firewall
 

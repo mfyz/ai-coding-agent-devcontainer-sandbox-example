@@ -32,7 +32,7 @@ Set up a secure Claude Code development container with network isolation and sel
 ┌─────────────────────────────────────┐
 │   Host Machine                      │
 │                                     │
-│   You run:                          │
+│   Runs:                             │
 │   docker-compose up -d              │
 │   docker exec -it dev bash          │
 └─────────────────────────────────────┘
@@ -48,9 +48,9 @@ Set up a secure Claude Code development container with network isolation and sel
 │   │ ✅ sentry.io                   │ │
 │   │ ✅ registry.npmjs.org          │ │
 │   │ ✅ jsonplaceholder.typicode... │ │
-│   │ ✅ placehold.co.               │ │
+│   │ ✅ picsum.photos               │ │
+│   │ ❌ placehold.co.               │ │
 │   │ ❌ api.publicapis.org          │ │
-│   │ ❌ picsum.photos               │ │
 │   │ ❌ Everything else             │ │
 │   └───────────────────────────────┘ │
 │                                     │
