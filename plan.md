@@ -47,10 +47,10 @@ Set up a secure Claude Code development container with network isolation and sel
 │   │ ✅ statsig.anthropic.com       │ │
 │   │ ✅ sentry.io                   │ │
 │   │ ✅ registry.npmjs.org          │ │
-│   │ ✅ jsonplaceholder.typicode... │ │
+│   │ ✅ catfact.ninja              │ │
 │   │ ✅ picsum.photos               │ │
 │   │ ❌ placehold.co.               │ │
-│   │ ❌ api.publicapis.org          │ │
+│   │ ❌ dog.ceo                     │ │
 │   │ ❌ Everything else             │ │
 │   └───────────────────────────────┘ │
 │                                     │
@@ -98,11 +98,11 @@ Set up a secure Claude Code development container with network isolation and sel
   - `registry.npmjs.org` - npm packages
   - `github.com` - git operations (optional)
 - **Whitelist demo API:**
-  - `jsonplaceholder.typicode.com` - Whitelisted for demo (API should succeed)
+  - `catfact.ninja` - Whitelisted for demo (API should succeed)
 - **Whitelist demo image placeholder:**
   - `placehold.co` - Whitelisted for demo (image should load)
 - **Block everything else (demo blocked sites):**
-  - `api.publicapis.org` - Blocked for demo (API should fail)
+  - `dog.ceo` - Blocked for demo (API should fail)
   - `picsum.photos` - Blocked for demo (image should fail to load)
   - All other domains blocked by default
 
@@ -112,8 +112,8 @@ Set up a secure Claude Code development container with network isolation and sel
 A simple Fastify Node.js application that:
 - Returns "Hello World" HTML page on the root endpoint
 - Makes two fetch calls to demonstrate API network access:
-  1. **https://jsonplaceholder.typicode.com/todos/1** - Should succeed (whitelisted)
-  2. **https://api.publicapis.org/entries** - Should fail (blocked by firewall)
+  1. **https://catfact.ninja/fact** - Should succeed (whitelisted)
+  2. **https://dog.ceo/api/breeds/image/random** - Should fail (blocked by firewall)
 - Displays fetch results in the HTML response
 - Shows two image placeholders to demonstrate static asset loading:
   1. **https://placehold.co/150** - Should load (whitelisted)
@@ -206,8 +206,8 @@ claude
 2. Run the Fastify app: `npm start`
 3. Open browser to http://localhost:3000
 4. Verify:
-   - ✅ Whitelisted API (jsonplaceholder) succeeds
-   - ❌ Blocked API (publicapis.org) fails
+   - ✅ Whitelisted API (catfact.ninja) succeeds
+   - ❌ Blocked API (dog.ceo) fails
    - ✅ Whitelisted image (placehold.co) loads
    - ❌ Blocked image (picsum.photos) fails
 5. Test Claude Code can make API calls to Anthropic
@@ -227,8 +227,8 @@ claude
 
 - ✅ Claude Code runs inside container and can access Anthropic APIs
 - ✅ Fastify app starts successfully inside container
-- ✅ API fetch to jsonplaceholder.typicode.com succeeds (whitelisted)
-- ❌ API fetch to api.publicapis.org fails (blocked by firewall)
+- ✅ API fetch to catfact.ninja succeeds (whitelisted)
+- ❌ API fetch to dog.ceo fails (blocked by firewall)
 - ✅ Image from placehold.co loads successfully (whitelisted)
 - ❌ Image from picsum.photos fails to load (blocked by firewall)
 - ✅ Claude Code can run with `--dangerously-skip-permissions` safely

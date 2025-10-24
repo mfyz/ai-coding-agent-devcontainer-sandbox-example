@@ -36,8 +36,8 @@ npm start         # Start the app
 A simple Fastify Node.js application that:
 - Returns "Hello World" HTML page on the root endpoint
 - Makes two fetch calls to demonstrate API network access:
-  1. **https://jsonplaceholder.typicode.com/todos/1** - Should succeed (whitelisted)
-  2. **https://api.publicapis.org/entries** - Should fail (blocked by firewall)
+  1. **https://catfact.ninja/fact** - Should succeed (whitelisted)
+  2. **https://dog.ceo/api/breeds/image/random** - Should fail (blocked by firewall)
 - Displays fetch results in the HTML response
 - Shows two image placeholders to demonstrate static asset loading:
   1. **https://placehold.co/150** - Should load (whitelisted)
@@ -73,10 +73,10 @@ This means you can have multiple projects with dev containers without conflicts!
 │   │ ✅ statsig.anthropic.com       │ │
 │   │ ✅ sentry.io                   │ │
 │   │ ✅ registry.npmjs.org          │ │
-│   │ ✅ jsonplaceholder.typicode... │ │
+│   │ ✅ catfact.ninja              │ │
 │   │ ✅ picsum.photos               │ │
 │   │ ❌ placehold.co.               │ │
-│   │ ❌ api.publicapis.org          │ │
+│   │ ❌ dog.ceo                     │ │
 │   │ ❌ Everything else             │ │
 │   └───────────────────────────────┘ │
 │                                     │

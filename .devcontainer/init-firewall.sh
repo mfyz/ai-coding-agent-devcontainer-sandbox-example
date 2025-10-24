@@ -54,7 +54,7 @@ whitelist_domain "github.com"
 
 echo ""
 echo "=== Whitelisting Demo API (Should Succeed) ==="
-whitelist_domain "jsonplaceholder.typicode.com"
+whitelist_domain "catfact.ninja"
 
 echo ""
 echo "=== Whitelisting Demo Image Placeholder (Should Succeed) ==="
@@ -63,7 +63,7 @@ whitelist_domain "fastly.picsum.photos"
 
 echo ""
 echo "=== Blocked Domains (Demo - Should Fail) ==="
-echo "  - api.publicapis.org (blocked)"
+echo "  - dog.ceo (blocked)"
 echo "  - placehold.co (blocked)"
 
 echo ""
