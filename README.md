@@ -1,6 +1,8 @@
 # AI Agent Dev Container - Sandbox Example
 
-A secure, isolated development container for running Claude Code, Codex CLI, Gemini CLI, and other AI agents with network firewall restrictions.
+A secure, isolated development container for running Claude Code (Later: Codex CLI, Gemini CLI, and other AI agents) with network firewall restrictions.
+
+Deny all access by default, allow only whitelisted domains.
 
 ## Quick Start
 
@@ -41,11 +43,11 @@ This means you can have multiple projects with dev containers without conflicts!
 
 ## What's Whitelisted
 
-✅ **Claude Code domains:** api.anthropic.com, claude.ai, statsig.anthropic.com, sentry.io
-✅ **Development:** registry.npmjs.org, github.com
-✅ **Demo (should succeed):** jsonplaceholder.typicode.com, placehold.co
-❌ **Demo (should fail):** api.publicapis.org, picsum.photos
-❌ **Everything else** - blocked by default
+- ✅ **Claude Code domains:** api.anthropic.com, claude.ai, statsig.anthropic.com, sentry.io
+- ✅ **Development:** registry.npmjs.org, github.com
+- ✅ **Demo (should succeed):** jsonplaceholder.typicode.com, placehold.co
+- ❌ **Demo (should fail):** api.publicapis.org, picsum.photos
+- ❌ **Everything else** - blocked by default
 
 ## Testing the Firewall
 
