@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  dev-container:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${PROJECT_NAME}-dev-container
+    # Required for iptables to work
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      # Mount source code (read/write) - this is our working directory
+      - ../src:/workspace
+      # Isolated Docker volume for Claude Code data (NOT mounted to host)
+      - claude-data:/home/devuser/.claude
+    ports:
+      # Expose Fastify app port
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+    # Keep container running
+    command: /bin/bash -c "/usr/local/bin/init-firewall.sh && tail -f /dev/null"
+
+volumes:
+  # Named volume for Claude Code persistence (isolated from host)
+  # Will be prefixed by docker-compose with project name automatically
+  claude-data:
+    driver: local

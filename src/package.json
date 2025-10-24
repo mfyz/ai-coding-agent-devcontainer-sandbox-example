@@ -1,0 +1,26 @@
+{
+  "name": "ai-coding-agent-devcontainer-sandbox-example",
+  "version": "1.0.0",
+  "description": "Claude Code development container with network isolation and firewall demonstration",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "claude-code",
+    "devcontainer",
+    "docker",
+    "security",
+    "firewall",
+    "fastify"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "fastify": "^4.26.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

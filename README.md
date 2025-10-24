@@ -1,0 +1,67 @@
+# Claude Code Dev Container - Sandbox Example
+
+A secure, isolated development container for running Claude Code with network firewall restrictions.
+
+## Quick Start
+
+```bash
+# One command to start everything
+./run.sh
+
+# Open http://localhost:3000 to see firewall demo
+```
+
+**Or manually:**
+```bash
+./shell.sh        # Enter container shell
+npm install       # Install dependencies
+npm start         # Start the app
+```
+
+## Helper Scripts
+
+| Script | Purpose |
+|--------|---------|
+| **`./run.sh`** | 🚀 **Quick start** - Start container, install deps, run app (all-in-one) |
+| **`./start.sh`** | Start the container (builds if needed, graceful if already running) |
+| **`./stop.sh`** | Stop the running container |
+| **`./rebuild.sh`** | 🔄 Rebuild container from scratch (stops, removes, rebuilds) |
+| **`./shell.sh`** | Enter container shell at `/workspace` (as devuser, use `--root` for root access) |
+| **`./claude.sh`** | Enter container and run Claude Code with bypass permissions |
+
+## Architecture
+
+- **Claude Code runs INSIDE the container** - cannot access host filesystem or run host commands
+- **Network firewall** - Only whitelisted domains accessible (iptables rules)
+- **Isolated credentials** - Claude authentication stored in Docker volume, not on host
+- **Source code mounted** - `src/` folder accessible in container at `/workspace`
+- **Project-scoped resources** - Container, volumes, and stack use project folder name as prefix (e.g., `ai-coding-agent-devcontainer-sandbox-example-dev-container`)
+
+This means you can have multiple projects with dev containers without conflicts!
+
+## What's Whitelisted
+
+✅ **Claude Code domains:** api.anthropic.com, claude.ai, statsig.anthropic.com, sentry.io
+✅ **Development:** registry.npmjs.org, github.com
+✅ **Demo (should succeed):** jsonplaceholder.typicode.com, placehold.co
+❌ **Demo (should fail):** api.publicapis.org, picsum.photos
+❌ **Everything else** - blocked by default
+
+## Testing the Firewall
+
+1. Start the container: `./shell.sh`
+2. Install and run app: `npm install && npm start`
+3. Open http://localhost:3000
+4. See API calls and images - whitelisted succeed, blocked fail
+5. Alternatively, run shell,sh and try to access random domains (other than whitelisted ones), i.e: `curl google.com` (and observe it will NOT have access, it will timeout)
+
+## Requirements
+
+- Docker and Docker Compose
+- Port 3000 available
+
+**Note:** The first time you run `./start.sh` (or any script that starts the container), it will build the container and install Claude Code CLI inside it. This may take a few minutes.
+
+## Security Model
+
+The container uses iptables with a **default-deny policy**. Only explicitly whitelisted domains can be accessed. This demonstrates how to run Claude Code in a restricted network environment for secure development.
